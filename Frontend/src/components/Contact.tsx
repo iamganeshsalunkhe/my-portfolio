@@ -26,7 +26,7 @@ export const Contact = () => {
   }) => {
     
     try {
-      const res = await fetch("http://localhost:5000/contact", {
+      const res = await fetch("/api/sendEmail", {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -35,7 +35,7 @@ export const Contact = () => {
       });
 
       const result = await res.json();
-      if (res.ok) {
+      if (result.success) {
         toast.success("Message sent!");
         setData({name:"",email:"",message:""
         })
@@ -60,7 +60,7 @@ export const Contact = () => {
   return (
     <section
       id="contact"
-      className="py-32 px-4 bg-gradient-to-br from-slate-50/80 via-white to-blue-50/50 relative overflow-hidden"
+      className="py-32 px-4 bg-gradient-to-br from-slate-50/70 via-white to-blue-50/70 relative overflow-hidden"
     >
       {/* Enhanced background decorations */}
       <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/10 to-purple-500/10 rounded-full blur-3xl animate-pulse" />
@@ -146,7 +146,7 @@ export const Contact = () => {
                     Location
                   </p>
                   <span className="text-lg font-semibold text-slate-800 group-hover:text-orange-600 transition-colors duration-300 w-11/12 md:w-full">
-                    Pune/Sangli, Maharashtra, India
+                    Pune, Maharashtra, India
                   </span>
                 </div>
               </div>
@@ -206,7 +206,7 @@ export const Contact = () => {
                     value={Data.email}
                     onChange={handleChange}
                     className="h-12 border-2 border-slate-200 focus:border-blue-400 transition-all duration-300 bg-white/80 backdrop-blur-sm hover:bg-white focus:bg-white text-black w-11/12 md:w-full"
-                    placeholder="your.email@example.com"
+                    placeholder="your email address"
                     required
                   />
                 </div>
@@ -224,7 +224,7 @@ export const Contact = () => {
                     value={Data.message}
                     onChange={handleChange}
                     className="w-11/12 min-h-[100px] md:min-h-[140px] px-4 py-3 border-2 border-slate-200 rounded-md bg-white/80 backdrop-blur-sm text-sm placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus:border-blue-400 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 resize-none hover:bg-white focus:bg-white text-black md:w-full "
-                    placeholder="Tell me about your project..."
+                    placeholder="Your message..."
                     required
                   />
                 </div>

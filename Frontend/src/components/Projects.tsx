@@ -13,7 +13,7 @@ export const Projects = () => {
     {
       title: "Mobile Shopping Application",
       description:
-        "Designed and developed a full-stack web application using a microfrontend architecture for modular frontend experiences, a monolithic backend for centralized business logic, and a single shared database for consistent data management.",
+        "Designed and developed a full-stack web application using a microfrontend architecture for modular frontend experiences, a monolithic backend for centralized business logic, and a single shared database for consistent data management",
       image:
         "https://plus.unsplash.com/premium_photo-1670863088251-500151f2117b?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8MzN8fG1vYmlsZSUyMHNob3BwaW5nJTIwYXBwbGljYXRpb258ZW58MHx8MHx8fDA%3D",
       technologies: [
@@ -23,7 +23,7 @@ export const Projects = () => {
         "Node.js",
         "MySQL",
         "Sequelize",
-        "Stripe",
+        "Razorpay",
         "AWS S3",
         "Zustand",
         "Tailwind CSS",
@@ -37,7 +37,7 @@ export const Projects = () => {
     {
       title: "Hotel Booking Application",
       description:
-        "Built a full-stack Hotel Booking Platform (HBP) from scratch using a monolithic architecture with React for the frontend, Node.js and Express for the backend, and MySQL with sequelize ORM for the database. Included separate dashboards for vendors, and customers, each with role-specific functionalities.",
+        "Built a full-stack Hotel Booking Platform (HBP) from scratch using a monolithic architecture with React for the frontend, Node.js and Express for the backend, and MySQL with sequelize ORM for the database. Included separate dashboards for vendors, and customers, each with role-specific functionalities",
       image:
         "https://images.unsplash.com/photo-1695806109708-f5d5a2da99bb?w=600&auto=format&fit=crop&q=60&ixlib=rb-4.1.0&ixid=M3wxMjA3fDB8MHxzZWFyY2h8NHx8aG90ZWwlMjBib29raW5nJTIwYXBwbGljYXRpb25zfGVufDB8fDB8fHww",
       technologies: [
@@ -70,20 +70,20 @@ export const Projects = () => {
 
       <div className="max-w-6xl mx-auto relative z-10">
         <div className="text-center mb-16">
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-800">
+          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-slate-800 ">
             Featured Projects
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-blue-500 to-purple-500 mx-auto rounded-full" />
-          <p className="text-slate-600 mt-4 text-lg max-w-2xl mx-auto">
+          <p className="text-slate-800 mt-4 text-lg max-w-2xl mx-auto font-semibold">
             A showcase of recent work and creative solutions
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-2  gap-8">
+        <div className="grid md:grid-cols-2   gap-8">
           {projects.map((project) => (
             <Card
               key={project.title}
-              className={`overflow-hidden hover:shadow-xl transition-all duration-300 border border-slate-200/60 bg-white/90 backdrop-blur-sm hover:-translate-y-2 group ${
+              className={`overflow-hidden hover:shadow-xl transition-all duration-300 border border-slate-200/60 bg-white/70 backdrop-blur-sm hover:-translate-y-2 group ${
                 project.featured ? "ring-1 ring-blue-200/50 shadow-lg" : ""
               }`}
             >
@@ -101,7 +101,7 @@ export const Projects = () => {
                 <CardTitle className="text-xl text-slate-800 group-hover:text-blue-600 transition-colors duration-200">
                   {project.title}
                 </CardTitle>
-                <CardDescription className="text-slate-600 leading-relaxed">
+                <CardDescription className="text-slate-900 leading-relaxed ">
                   {project.description}
                 </CardDescription>
               </CardHeader>
@@ -112,7 +112,7 @@ export const Projects = () => {
                     <Badge
                       key={tech}
                       variant="outline"
-                      className="text-slate-700 border-slate-300 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-colors duration-200"
+                      className="text-slate-900 border-slate-300 hover:bg-blue-50 hover:border-blue-300 hover:text-blue-700 transition-colors duration-200"
                     >
                       {tech}
                     </Badge>
