@@ -33,13 +33,7 @@ export const About = () => {
             <div className="space-y-8">
               <div className="space-y-6">
                 <p className="text-lg text-muted-foreground leading-relaxed font-normal text-gray-500">
-                  I’m a dedicated full-stack  developer with a strong
-                  foundation in the MERN stack, currently focused on building
-                  scalable, real-world applications. Whether it's
-                  designing intuitive UIs with React/Next and Tailwind or managing
-                  data flows using Express and MongoDB/MySQL, I approach every
-                  project with curiosity and a commitment to clean, maintainable
-                  code.
+                  I’m a full-stack developer focused on building end-to-end web applications that are stable, scalable, and production-ready. I enjoy working across the entire system, designing performant UIs with React, NEXT.js and Tailwind CSS while building backend services with Node,Express and MySQL that handle real-world scenarios. I prioritize clean architecture, readability and systems that are easy to maintain as they grow.
                 </p>
 
                 <p className="text-lg text-muted-foreground leading-relaxed font-normal text-gray-500">
