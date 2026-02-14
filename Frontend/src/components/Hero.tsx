@@ -33,7 +33,7 @@ export const Hero = () => {
 
         <AnimatedSection animation="fade-up" delay={600}>
           <div className="relative mb-4">
-            <p className="text-2xl md:text-3xl text-muted-foreground font-semibold tracking-wide">
+            <p className="text-2xl md:text-3xl text-muted-foreground font-semibold tracking-wide from-neutral-800">
               Full Stack Developer
             </p>
             <div className="absolute -bottom-2 left-1/2 transform -translate-x-1/2 w-24 h-1 bg-gradient-to-r from-blue-500 to-purple-500 rounded-full" />
@@ -58,7 +58,7 @@ export const Hero = () => {
             </a>
 
             <a
-              href="mailto:iamganeshsalunkhe@gmail.com"
+              href="mailto:ganeshsalunkhe1005@gmail.com"
               target="_blank"
               rel="noopener noreferrer"
               className="hover:scale-110 hover:shadow-lg transition-all duration-300 border-2 hover:border-blue-500 hover:text-blue-600 dark:hover:text-blue-400 p-2 rounded"
