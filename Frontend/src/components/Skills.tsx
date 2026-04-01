@@ -1,4 +1,10 @@
-import { Card, CardContent, CardHeader, CardTitle } from "../components/ui/card";
+import {
+  Card,
+  CardContent,
+  CardHeader,
+  CardTitle,
+  CardDescription,
+} from "../components/ui/card";
 import { Badge } from "../components/ui/badge";
 import {
   Code,
@@ -13,7 +19,81 @@ import { AnimatedSection } from "./AnimatedSection";
 export const Skills = () => {
   const skillCategories = [
     {
-      title: "Frontend",
+      title: "Backend & API Development",
+      badge: "Core Expertise",
+      description:
+        "Building reliable server-side systems, APIs, and business logic for real-world applications.",
+      icon: Server,
+      skills: [
+        "Node.js",
+        "Express.js",
+        "RESTful API Design",
+        "Authentication & JWT",
+        "Middleware Architecture",
+        "Microservices",
+        "API Error Handling",
+      ],
+      gradient: "from-emerald-400/20 via-green-500/20 to-teal-600/20",
+      iconGradient: "from-emerald-400 to-green-600",
+      borderGradient: "from-emerald-200/40 to-green-300/40",
+    },
+    {
+      title: "System Design & Performance",
+      badge: "Core Expertise",
+      description:
+        "Designing scalable architectures and optimizing applications for stability, speed, and growth.",
+      icon: Cpu,
+      skills: [
+        "Service Layer Architecture",
+        "MVCS Pattern",
+        "Scalable API Design",
+        "Rate Limiting Concepts",
+        "Message Queues (Kafka/RabbitMQ)",
+        "Performance Optimization",
+        "Agile Development",
+      ],
+      gradient: "from-violet-400/20 via-purple-500/20 to-fuchsia-600/20",
+      iconGradient: "from-violet-400 to-purple-600",
+      borderGradient: "from-violet-200/40 to-purple-300/40",
+    },
+    {
+      title: "Cloud, Deployment & Integrations",
+      description:
+        "Deploying and configuring applications with cloud services, servers, and third-party integrations.",
+      icon: Cloud,
+      skills: [
+        "AWS EC2",
+        "AWS S3",
+        "Nginx Reverse Proxy",
+        "Payment Gateway Integration",
+        "Razorpay",
+        "Stripe",
+      ],
+      gradient: "from-sky-400/20 via-blue-500/20 to-indigo-600/20",
+      iconGradient: "from-sky-400 to-blue-600",
+      borderGradient: "from-sky-200/30 to-blue-300/30",
+    },
+    {
+      title: "Databases & Caching",
+      description:
+        "Structuring data storage, optimizing queries, and improving performance with caching strategies.",
+      icon: Database,
+      skills: [
+        "MySQL",
+        "MongoDB",
+        "Sequelize ORM",
+        "Database Schema Design",
+        "Query Optimization",
+        "Redis Caching",
+      ],
+      gradient: "from-cyan-400/20 via-blue-500/20 to-indigo-600/20",
+      iconGradient: "from-cyan-400 to-blue-600",
+      borderGradient: "from-cyan-200/30 to-blue-300/30",
+    },
+    {
+      title: "Frontend Engineering",
+      description:
+        "Crafting responsive, performant interfaces with modern frameworks and clean UI architecture.",
       icon: LaptopMinimal,
       skills: [
         "JavaScript",
@@ -21,49 +101,27 @@ export const Skills = () => {
         "React.js",
         "Next.js",
         "Tailwind CSS",
-        "HTML",
-        "CSS",
+        "Responsive UI Design",
+        "Redux Toolkit",
       ],
       gradient: "from-cyan-400/20 via-blue-500/20 to-indigo-600/20",
       iconGradient: "from-cyan-400 to-blue-600",
       borderGradient: "from-cyan-200/30 to-blue-300/30",
     },
     {
-      title: "Backend",
-      icon: Server,
-      skills: ["Node.js", "Express.js", "REST API's", "Microservices"],
-      gradient: "from-emerald-400/20 via-green-500/20 to-teal-600/20",
-      iconGradient: "from-emerald-400 to-green-600",
-      borderGradient: "from-emerald-200/30 to-green-300/30",
-    },
-    {
-      title: "Database",
-      icon: Database,
-      skills: ["MySQL", "MongoDB", "Sequelize", "Mongoose"],
-      gradient: "from-cyan-400/20 via-blue-500/20 to-indigo-600/20",
-      iconGradient: "from-cyan-400 to-blue-600",
-      borderGradient: "from-cyan-200/30 to-blue-300/30",
-    },
-    {
-      title: "Cloud & Integrations",
-      icon: Cloud,
-      skills: ["AWS S3", "Razorpay"],
-      gradient: "from-sky-400/20 via-blue-500/20 to-indigo-600/20",
-      iconGradient: "from-sky-400 to-blue-600",
-      borderGradient: "from-sky-200/30 to-blue-300/30",
-    },
-    {
-      title: "Development Practices",
-      icon: Cpu,
-      skills: ["MVCS Architecture", "Agile Methodology", "CI/CD"],
-      gradient: "from-violet-400/20 via-purple-500/20 to-fuchsia-600/20",
-      iconGradient: "from-violet-400 to-purple-600",
-      borderGradient: "from-violet-200/30 to-purple-300/30",
-    },
-    {
-      title: "Dev Tools",
+      title: "DevOps, Logging & Tools",
+      description:
+        "Managing workflows, automation, logging, and tools that support reliable development cycles.",
       icon: Code,
-      skills: ["Git", "GitHub", "Docker", "Postman"],
+      skills: [
+        "Git",
+        "GitHub",
+        "Docker",
+        "CI/CD Pipelines",
+        "Postman",
+        "Winston Logging",
+        "Debugging & Monitoring",
+      ],
       gradient: "from-amber-400/20 via-orange-500/20 to-red-500/20",
       iconGradient: "from-amber-400 to-orange-600",
       borderGradient: "from-amber-200/30 to-orange-300/30",
@@ -71,9 +129,10 @@ export const Skills = () => {
   ];
 
   return (
-    <section 
-    id="skills"
-    className="py-32 px-4 bg-gradient-to-br from-slate-50/50 via-white to-blue-50/30 dark:from-slate-900/50 dark:via-background dark:to-slate-800/30 relative overflow-hidden select-none">
+    <section
+      id="skills"
+      className="py-32 px-4 bg-gradient-to-br from-slate-50/50 via-white to-blue-50/30 dark:from-slate-900/50 dark:via-background dark:to-slate-800/30 relative overflow-hidden select-none"
+    >
       {/* Enhanced background decorations */}
       <div className="absolute top-0 left-1/4 w-96 h-96 bg-gradient-to-br from-blue-400/10 to-purple-600/10 rounded-full blur-3xl animate-pulse" />
       <div
@@ -95,7 +154,8 @@ export const Skills = () => {
               <div className="mt-4 h-1.5 w-32 bg-gradient-to-r from-blue-500 via-purple-500 to-pink-500 mx-auto rounded-full shadow-lg" />
             </div>
             <p className="text-xl text-slate-600 dark:text-slate-300 max-w-2xl mx-auto font-light">
-              Crafting digital experiences with modern technologies
+              Technologies I work with to build scalable, production-ready
+              applications across the stack.{" "}
             </p>
           </div>
         </AnimatedSection>
@@ -149,6 +209,21 @@ export const Skills = () => {
                     {category.title}
                   </CardTitle>
                 </CardHeader>
+                <CardDescription
+                  className="
+                  relative z-10
+    text-sm
+    text-muted-foreground
+    leading-relaxed
+    mt-2
+    pl-3
+    mb-2
+
+    group-hover:text-muted-foreground
+  "
+                >
+                  {category.description}
+                </CardDescription>
 
                 <CardContent className="relative z-10 pb-8">
                   <div className="flex flex-wrap gap-2.5 justify-center">
