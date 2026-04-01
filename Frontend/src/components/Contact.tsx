@@ -112,7 +112,7 @@ export const Contact = () => {
                     Email
                   </p>
                   <span className="text-lg font-semibold text-slate-800 group-hover:text-blue-600 transition-colors duration-300 w-11/12 md:w-full">
-                    ganeshsalunkhe1005@gmail.com
+                    salunkheganesh0511@gmail.com
                   </span>
                 </div>
               </div>
@@ -129,7 +129,7 @@ export const Contact = () => {
                     Phone
                   </p>
                   <span className="text-lg font-semibold text-slate-800 group-hover:text-emerald-600 transition-colors duration-300">
-                    +91 7385983945
+                    +91 8308613363
                   </span>
                 </div>
               </div>
@@ -146,7 +146,7 @@ export const Contact = () => {
                     Location
                   </p>
                   <span className="text-lg font-semibold text-slate-800 group-hover:text-orange-600 transition-colors duration-300 w-11/12 md:w-full">
-                    Pune, Maharashtra, India
+                    India
                   </span>
                 </div>
               </div>
