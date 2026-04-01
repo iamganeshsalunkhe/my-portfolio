@@ -13,18 +13,15 @@ import { useState } from "react";
 import toast from "react-hot-toast";
 
 export const Contact = () => {
-  const [Data, setData] = useState({
+  const [data, setData] = useState({
     name: "",
     email: "",
     message: "",
   });
 
-  const handleSubmit = async (data: {
-    name: string;
-    email: string;
-    message: string;
-  }) => {
-    
+  const handleSubmit = async (e: React.FormEvent) => {
+    e.preventDefault();
+
     try {
       const res = await fetch("/api/sendEmail", {
         method: "POST",
@@ -35,14 +32,14 @@ export const Contact = () => {
       });
 
       const result = await res.json();
+
       if (result.success) {
         toast.success("Message sent!");
-        setData({name:"",email:"",message:""
-        })
+        setData({ name: "", email: "", message: "" });
       } else {
         toast.error(result.error || "Something went wrong!");
       }
-    } catch(error) {
+    } catch (error) {
       console.error(error);
       toast.error("Server error!");
     }
@@ -52,7 +49,7 @@ export const Contact = () => {
     e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>
   ) => {
     setData({
-      ...Data,
+      ...data,
       [e.target.name]: e.target.value,
     });
   };
@@ -170,10 +167,7 @@ export const Contact = () => {
             </CardHeader>
 
             <CardContent className="relative z-10 select-none">
-              <form onSubmit={(e)=>{
-                e.preventDefault();
-                handleSubmit(Data)
-              }} className="space-y-6">
+              <form onSubmit={handleSubmit} className="space-y-6">
                 <div className="space-y-2">
                   <Label
                     htmlFor="name"
@@ -184,7 +178,7 @@ export const Contact = () => {
                   <Input
                     id="name"
                     name="name"
-                    value={Data.name}
+                    value={data.name}
                     onChange={handleChange}
                     className="h-12 border-2 border-slate-200 focus:border-blue-400 transition-all duration-300 bg-white/80 backdrop-blur-sm hover:bg-white focus:bg-white text-black w-11/12 md:w-full"
                     placeholder="Your name"
@@ -203,7 +197,7 @@ export const Contact = () => {
                     id="email"
                     name="email"
                     type="email"
-                    value={Data.email}
+                    value={data.email}
                     onChange={handleChange}
                     className="h-12 border-2 border-slate-200 focus:border-blue-400 transition-all duration-300 bg-white/80 backdrop-blur-sm hover:bg-white focus:bg-white text-black w-11/12 md:w-full"
                     placeholder="your email address"
@@ -221,7 +215,7 @@ export const Contact = () => {
                   <textarea
                     id="message"
                     name="message"
-                    value={Data.message}
+                    value={data.message}
                     onChange={handleChange}
                     className="w-11/12 min-h-[100px] md:min-h-[140px] px-4 py-3 border-2 border-slate-200 rounded-md bg-white/80 backdrop-blur-sm text-sm placeholder:text-slate-400 focus-visible:ring-2 focus-visible:ring-blue-400 focus-visible:ring-offset-2 focus:border-blue-400 transition-all duration-300 disabled:cursor-not-allowed disabled:opacity-50 resize-none hover:bg-white focus:bg-white text-black md:w-full "
                     placeholder="Your message..."
